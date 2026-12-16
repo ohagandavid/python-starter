@@ -104,3 +104,30 @@ At the end of substantial work, report:
 4. Tests executed and actual results.
 5. Known limitations.
 6. Suggested next steps.
+
+## 11. Model Selection and Subagent Policy
+
+# General model policy
+- Use `deepseek-flash` as the default model.
+- Use `deepseek-v4-pro` for difficult reasoning, complex architecture, major debugging, and critical code reviews.
+- Avoid using V4 Pro for routine file exploration, simple edits, or straightforward tests.
+- Keep all responses and generated documentation in English.
+
+# Subagent assignments
+- `scout`: Use Flash for codebase exploration and dependency tracing.
+- `researcher`: Use Flash for routine documentation research.
+- `worker`: Use Flash for routine implementation. Escalate to V4 Pro for complex algorithms, multi-file refactors, difficult debugging, or architectural work.
+- `reviewer`: Use Flash for routine reviews. Use V4 Pro for security-sensitive or high-impact changes.
+- `oracle`: Use V4 Pro for difficult technical decisions and independent second opinions.
+- `delegate`: Use Flash unless the task requires stronger reasoning.
+
+# Delegation rules
+1. Delegate broad codebase exploration to scout.
+2. Use Superpowers for brainstorming, planning, test-driven development, and systematic debugging.
+3. Use one worker as the primary file editor for a particular implementation.
+4. Run independent read-only reviews in parallel when useful.
+5. Use V4 Pro selectively rather than automatically assigning it to every agent.
+6. Do not launch multiple agents to edit the same files simultaneously.
+7. Never claim tests passed unless they were actually executed.
+8. Run pytest and relevant static checks after implementation.
+9. Report which models were used by the parent and each subagent when summarizing significant work.
