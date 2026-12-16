@@ -8,9 +8,12 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "aiosqlite>=0.21.0",
+    "asyncpg>=0.30.0",
     "fastapi[standard]>=0.168.1",
     "httpx>=0.29.0",
     "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.0",
     "sqlalchemy>=2.1.10",
     "uvicorn[standard]>=0.57.0",
 ]
@@ -28,6 +31,7 @@ dev = [
     "mypy>=2.4.1",
     "playwright>=1.66.0",
     "pytest>=9.2.0",
+    "pytest-asyncio>=1.2.0",
     "pytest-cov>=7.1.0",
     "ruff>=0.17.7",
 ]
@@ -36,6 +40,8 @@ dev = [
 testpaths = ["tests"]
 python_files = ["test_*.py"]
 addopts = "-ra"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 
 [tool.ruff]
 line-length = 88
@@ -47,3 +53,4 @@ select = ["E", "F", "I", "UP", "B"]
 [tool.mypy]
 python_version = "3.12"
 strict = true
+files = ["src"]
