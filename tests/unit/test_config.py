@@ -16,3 +16,10 @@ def test_settings_from_env(monkeypatch) -> None:
 
 def test_get_settings_returns_settings() -> None:
     assert isinstance(get_settings(), Settings)
+
+
+def test_package_exports() -> None:
+    import python_starter
+
+    assert hasattr(python_starter, "create_app")
+    assert hasattr(python_starter, "main")

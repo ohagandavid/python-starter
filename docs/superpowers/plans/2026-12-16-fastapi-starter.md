@@ -198,7 +198,9 @@ def test_item_create_negative_price_rejected() -> None:
 
 
 def test_item_read_from_orm_attributes() -> None:
-    item = ItemRead.model_validate(type("Item", (), {"id": 1, "name": "W", "price": 2.5})())
+    item = ItemRead.model_validate(
+        type("Item", (), {"id": 1, "name": "W", "price": 2.5})()
+    )
     assert item.id == 1
     assert item.name == "W"
 ```
