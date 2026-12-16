@@ -64,7 +64,6 @@ src/python_starter/
 ├── schemas/item.py    # ItemCreate / ItemRead Pydantic models
 ├── services/item_service.py  # ItemService — business logic, session injected
 └── api/
-    ├── deps.py        # shared FastAPI dependencies (settings, session)
     └── routes/
         ├── __init__.py # api_router aggregator
         ├── health.py   # /health
