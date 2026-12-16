@@ -10,6 +10,17 @@ mypy).
 - Python 3.12+
 - [uv](https://docs.astral.sh/uv/)
 
+## Agent Setup
+
+This project expects:
+
+- Pi as the agent runtime.
+- DeepSeek models: `deepseek-flash` (default) and `deepseek-v4-pro` (selective escalation).
+- `pi-subagents` for `subagent`/`workflow` orchestration and `runs.lanes` task lanes.
+- Superpowers skills for brainstorming, planning, TDD, and systematic debugging.
+
+See `AGENTS.md` for task-lane, narrow-subagent, evidence-reporting, reviewer, and RSI rules.
+
 ## Install
 
 ```bash
